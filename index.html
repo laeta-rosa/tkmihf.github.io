@@ -340,9 +340,10 @@
     .values { display: grid; gap: 0; }
     .value-card { display: grid; grid-template-columns: 58px 1fr; align-items: start; gap: 18px; padding: 20px 0; }
     .value-card + .value-card { border-top: 1px solid var(--border); }
-    .value-card .num { font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--accent); }
-    .value-card:not(:first-child) .num { color: var(--muted); opacity: .35; }
-    .value-card h4 { margin: 2px 0 7px; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+    .value-card .num { font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--muted); opacity: .35; }
+    .value-card h4 { margin: 2px 0 7px; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); transition: color .2s; }
+    .value-card .num { transition: color .2s, opacity .2s; }
+    .value-card:hover .num, .value-card:hover h4 { color: var(--accent-light); opacity: 1; }
     .value-card p { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0; max-width: 42ch; }
 
     /* Teams */
@@ -562,9 +563,9 @@
   <div class="stats">
     <div class="stats-marquee">
       <div class="stats-set">
-        <div class="stat"><b>7</b><span data-i18n="stats_clubs">Championship Clubs</span></div>
+        <div class="stat"><b>8</b><span data-i18n="stats_clubs">Championship Clubs</span></div>
         <div class="stat"><b>3</b><span data-i18n="stats_teams">National Teams</span></div>
-        <div class="stat"><b>3</b><span data-i18n="stats_arenas">Ice Arenas</span></div>
+        <div class="stat"><b>4</b><span data-i18n="stats_arenas">Ice Arenas</span></div>
         <div class="stat"><b>2015</b><span data-i18n="stats_member">IIHF Member</span></div>
       </div>
     </div>
@@ -635,45 +636,50 @@
     <div class="wrap">
       <div class="section-head">
         <span class="kicker" data-i18n="clubs_kicker">Domestic Competition</span>
-        <h2 data-i18n="clubs_h2">National League clubs</h2>
+        <h2 data-i18n="clubs_h2">National League</h2>
         <p data-i18n="clubs_p">The national league is contested by clubs based in the capital, Ashgabat, playing out of the country's modern ice arenas.</p>
       </div>
       <div class="club-grid">
         <a class="club champ" href="https://www.eliteprospects.com/team/22175/hc-galkan" target="_blank" rel="noopener noreferrer">
           <div class="crown">👑</div>
           <div class="badge logo"><img src="assets/logos/galkan.png" alt="Galkan HC logo" loading="lazy"></div>
-          <h4>Galkan HC</h4>
+          <h4 data-i18n="club_galkan">Galkan HC</h4>
           <div class="city" data-i18n="city_ashgabat">Ashgabat</div>
           <span class="titles" data-i18n="club_champ_titles">Reigning Champions</span>
         </a>
         <a class="club" href="https://www.eliteprospects.com/team/47877/alp-arslan" target="_blank" rel="noopener noreferrer">
           <div class="badge logo"><img src="assets/logos/alp-arslan.png" alt="Alp Arslan HC logo" loading="lazy"></div>
-          <h4>Alp Arslan HC</h4>
+          <h4 data-i18n="club_alparslan">Alp Arslan HC</h4>
           <div class="city" data-i18n="city_ashgabat">Ashgabat</div>
         </a>
         <a class="club" href="https://www.eliteprospects.com/team/22177/hc-nesil" target="_blank" rel="noopener noreferrer">
           <div class="badge logo"><img src="assets/logos/nesil.png" alt="Nesil HC logo" loading="lazy"></div>
-          <h4>Nesil HC</h4>
+          <h4 data-i18n="club_nesil">Nesil HC</h4>
           <div class="city" data-i18n="city_ashgabat">Ashgabat</div>
         </a>
         <a class="club" href="https://www.eliteprospects.com/team/22176/hc-shir" target="_blank" rel="noopener noreferrer">
           <div class="badge logo"><img src="assets/logos/shir.png" alt="Shir HC logo" loading="lazy"></div>
-          <h4>Shir HC</h4>
+          <h4 data-i18n="club_shir">Shir HC</h4>
           <div class="city" data-i18n="city_ashgabat">Ashgabat</div>
         </a>
         <a class="club" href="https://www.eliteprospects.com/team/47878/burgut" target="_blank" rel="noopener noreferrer">
           <div class="badge logo"><img src="assets/tkm_logo2026.png" alt="Burgut HC logo" loading="lazy"></div>
-          <h4>Burgut HC</h4>
+          <h4 data-i18n="club_burgut">Burgut HC</h4>
           <div class="city" data-i18n="city_ashgabat">Ashgabat</div>
         </a>
         <a class="club" href="https://www.eliteprospects.com/team/22179/hc-oguzkhan" target="_blank" rel="noopener noreferrer">
           <div class="badge logo"><img src="assets/logos/oguzkhan.png" alt="Oguzkhan logo" loading="lazy"></div>
-          <h4>Oguzkhan</h4>
+          <h4 data-i18n="club_oguzkhan">Oguzkhan HC</h4>
           <div class="city" data-i18n="city_ashgabat">Ashgabat</div>
         </a>
         <a class="club" href="https://www.eliteprospects.com/team/37551/vatanchi" target="_blank" rel="noopener noreferrer">
           <div class="badge logo"><img src="assets/tkm_logo2026.png" alt="Vatanchy HC logo" loading="lazy"></div>
-          <h4>Vatanchy HC</h4>
+          <h4 data-i18n="club_vatanchy">Vatanchy HC</h4>
+          <div class="city" data-i18n="city_ashgabat">Ashgabat</div>
+        </a>
+        <a class="club" href="https://www.eliteprospects.com/team/22180/hc-merdana" target="_blank" rel="noopener noreferrer">
+          <div class="badge logo"><img src="assets/tkm_logo2026.png" alt="Merdana HC logo" loading="lazy"></div>
+          <h4 data-i18n="club_merdana">Merdana HC</h4>
           <div class="city" data-i18n="city_ashgabat">Ashgabat</div>
         </a>
       </div>
@@ -901,9 +907,10 @@
         team_men_tag: "Senior · Men", team_men_title: "Men's National Team", team_men_desc: "The flagship side competing in IIHF World Championships and the Asian Winter Games.",
         team_u20_tag: "U20 · Junior", team_u20_title: "Men's U20 National Team", team_u20_desc: "The junior side bridging the gap from development hockey to the senior national programme.",
         team_u18_tag: "U18 · Development", team_u18_title: "Men's U18 National Team", team_u18_desc: "The future of Turkmen hockey, developed through the federation's youth pathway.",
-        clubs_kicker: "Domestic Competition", clubs_h2: "National League clubs",
+        clubs_kicker: "Domestic Competition", clubs_h2: "National League",
         clubs_p: "The national league is contested by clubs based in the capital, Ashgabat, playing out of the country's modern ice arenas.",
         club_champ_titles: "Reigning Champions", city_ashgabat: "Ashgabat",
+        club_galkan: "Galkan HC", club_alparslan: "Alp Arslan HC", club_nesil: "Nesil HC", club_shir: "Shir HC", club_burgut: "Burgut HC", club_oguzkhan: "Oguzkhan HC", club_vatanchy: "Vatanchy HC", club_merdana: "Merdana HC",
         rinks_kicker: "Facilities", rinks_h2: "Ice rinks &amp; arenas",
         rinks_p: "Turkmenistan's purpose-built ice facilities in Ashgabat are home to the national teams and the domestic championship.",
         rink_city: "📍 Ashgabat",
@@ -952,6 +959,7 @@
         clubs_kicker: "Внутренние соревнования", clubs_h2: "Национальная Лига",
         clubs_p: "В национальной лиге соревнуются клубы из столицы — Ашхабада, играющие на современных ледовых аренах страны.",
         club_champ_titles: "Действующие чемпионы", city_ashgabat: "Ашхабад",
+        club_galkan: "ХК Галкан", club_alparslan: "ХК Алп Арслан", club_nesil: "ХК Несил", club_shir: "ХК Шир", club_burgut: "ХК Бургут", club_oguzkhan: "ХК Огузхан", club_vatanchy: "ХК Ватанчы", club_merdana: "ХК Мердана",
         rinks_kicker: "Инфраструктура", rinks_h2: "Катки и арены",
         rinks_p: "Специализированные ледовые объекты Туркменистана в Ашхабаде принимают национальные сборные и внутренний чемпионат.",
         rink_city: "📍 Ашхабад",
@@ -977,51 +985,52 @@
         foot_made: "Сделано с 🏒 в Ашхабаде"
       },
       tk: {
-        title: "Türkmenistanyň Buzhokkeý Federasiýasy",
+        title: "Türkmenistanyň Hokkeý Federasiýasy",
         nav_about: "Barada", nav_teams: "Toparlar", nav_clubs: "Klublar", nav_rinks: "Meýdançalar", nav_events: "2026", nav_contact: "Habarlaşmak", nav_getInvolved: "Goşulyň",
-        hero_h1: "Gumuň goynunda doglanlar.<br> Buz üstünde taplananlar.",
-        hero_lead: "Aşgabadyň buz meýdançalaryndan milli derejä çenli.",
+        hero_h1: "Gumuň içinde dogulan.<br> Buz üstünde taplanan.",
+        hero_lead: "Aşgabadyň buz meýdançalaryndan dünýä derejä çenli.",
         hero_joinBtn: "Federasiýa goşulyň", hero_teamsBtn: "Toparlarymyz",
         hero_card_title: "2026 IIHF Dünýä çempionaty",
         hero_card_meta1: "<b style=\"font-size:16px;\">III Diwizion · A topary</b><br/>🌍 Keýptaun, Günorta Afrika<br/>📅 2026-njy ýylyň 13–19-njy apreli",
         hero_card_note: "Erkekler milli ýygyndysy Türkiýe, Meksika, Bosniýa we Gersegowina, Günorta Afrika we Taýland bilen bäsleşdi.",
-        stats_clubs: "Çempionat klublary", stats_teams: "Milli ýygyndylar", stats_arenas: "Buz arenalary", stats_member: "IIHF agzasy",
+        stats_clubs: "Hokkeý toparlary", stats_teams: "Milli ýygyndylar", stats_arenas: "Buz arenalary", stats_member: "IIHF agzasy",
         about_kicker: "Federasiýa barada", about_h2: "Türkmen buzhokkeýiniň öýi",
-        about_p1: "Türkmenistanyň Buzhokkeý Federasiýasy (TKMIHF) — ýurtda şaýbaly hokkeýi guramak, ösdürmek we wagyz etmek üçin jogapkär bolan milli dolandyryş edarasydyr. Ilkinji typmak sapaklaryndan başlap, halkara derejesine çenli — biz bu ýoluň her bir ädimine eýeçilik edýäris.",
+        about_p1: "Türkmenistanyň Hokkeý Federasiýasy (TKMIHF) — ýurtda şaýbaly hokkeýi sport gornusini guramak, ösdürmek we wagyz etmek üçin jogapkär bolan milli dolandyryş jemgiyet edarasydyr. Ilkinji buzda typmak sapaklaryndan başlap, halkara derejesine çenli — biz bu ýoluň her bir ädimine eýeçilik edýäris.",
         about_pill1: "Milli ýygyndylar", about_pill2: "Içerki liga", about_pill3: "Ýaşlar ösüşi", about_pill4: "Tälimçilik we eminlik", about_pill5: "U20 we U18 maksatnamalary",
         value_develop_h: "Ösdürýäris", value_develop_p: "Islendik ýaşdaky we derejedäki oýunçylar üçin dünýä derejesindäki tälimçilik maksatnamalaryny döredýäris.",
-        value_unite_h: "Birleşdirýäris", value_unite_p: "Adamlary söýümli sportunyň töwereginde birleşdirýäris.",
+        value_unite_h: "Birleşdirýäris", value_unite_p: "Adamlary saylan sportunyň töwereginde birleşdirýäris.",
         value_compete_h: "Bäsleşýäris", value_compete_p: "Halkara meýdançasynda Türkmenistany buýsanç bilen tanyşdyrýarys.",
-        teams_kicker: "Milli ýygyndylar", teams_h2: "Buzuň üstünde Türkmenistana wekilçilik etmek",
-        teams_p: "Biziň milli maksatnamalarymyz uly erkekler, U20 ýetginjekler we U18 ösüş derejelerinde bäsleşýär.",
+        teams_kicker: "Milli ýygyndylar", teams_h2: "Buzuň üstünde Türkmenistanyn hokkeyçylerini tanyşdyrýarys",
+        teams_p: "Biziň milli ýygyndy topurlarymyz uly erkekler, U20 yaslar we U18 ýetginjekler halkara yaryslarda bäsleşýärlar.",
         team_men_tag: "Uly · Erkekler", team_men_title: "Erkekler milli ýygyndysy", team_men_desc: "IIHF Dünýä çempionatlarynda we Aziýa gyşky oýunlarynda çykyş edýän baş topar.",
-        team_u20_tag: "U20 · Ýetginjekler", team_u20_title: "U20 erkekler milli ýygyndysy", team_u20_desc: "Ösüş hokkeýinden uly milli maksatnama geçişi üpjün edýän ýetginjekler topary.",
-        team_u18_tag: "U18 · Ösüş", team_u18_title: "U18 erkekler milli ýygyndysy", team_u18_desc: "Federasiýanyň ýaşlar ýoly arkaly kemala gelýän türkmen hokkeýiniň geljegi.",
-        clubs_kicker: "Içerki ýaryşlar", clubs_h2: "Milli Ligasy",
+        team_u20_tag: "U20 · Ýaslar", team_u20_title: "U20 erkekler milli ýygyndysy", team_u20_desc: "IIHF Dünýä çempionatlarynda we Aziýa gyşky oýunlarynda çykyş edýän ýaşlar topary.",
+        team_u18_tag: "U18 · Ýetginjekler", team_u18_title: "U18 erkekler milli ýygyndysy", team_u18_desc: "IIHF Dünýä çempionatlarynda we Aziýa gyşky oýunlarynda çykyş edýän ýetginjekler topary.",
+        clubs_kicker: "Içerki ýaryşlar", clubs_h2: "Milli Çempionaty we Bitaraplyk Kubogy",
         clubs_p: "Milli liga paýtagt Aşgabatda ýerleşýän, ýurduň döwrebap buz arenalarynda oýnaýan klublaryň gatnaşmagynda geçýär.",
         club_champ_titles: "Häzirki çempionlar", city_ashgabat: "Aşgabat",
+        club_galkan: "Galkan HT", club_alparslan: "Alp Arslan HT", club_nesil: "Nesil HT", club_shir: "Şir HT", club_burgut: "Bürgüt HT", club_oguzkhan: "Oguzhan HT", club_vatanchy: "Watançy HT", club_merdana: "Merdana HT",
         rinks_kicker: "Desgalar", rinks_h2: "Buz meýdançalary we arenalar",
         rinks_p: "Türkmenistanyň Aşgabatdaky ýörite buz desgalary milli ýygyndylaryň we içerki çempionatyň öýüdir.",
         rink_city: "📍 Aşgabat",
-        rink1_name: "Aşgabat gyşky sport toplumy", rink1_spec1: "Sygymy 10 300", rink1_spec2: "2011-de açyldy", rink1_spec3: "Esasy milli desga",
-        rink2_name: "«Galkan» gyşky sport merkezi", rink2_spec1: "Sygymy 630", rink2_spec2: "2014-de açyldy", rink2_spec3: "Türgenleşik we liga",
-        rink3_name: "Aşgabat buz köşgi", rink3_spec1: "Sygymy 1 000", rink3_spec2: "2006-da açyldy", rink3_spec3: "Ilkinji ýapyk meýdança",
+        rink1_name: "Gyşky oýunlar sport toplumy", rink1_spec1: "Sygymy 10 300", rink1_spec2: "2011-de açyldy", rink1_spec3: "Esasy milli desga",
+        rink2_name: "Türkmenistanyň Içeri Işler Ministirligiň «Galkan» gyş sport merkezi", rink2_spec1: "Sygymy 630", rink2_spec2: "2014-de açyldy", rink2_spec3: "Türgenleşik we liga",
+        rink3_name: "Milli Olimpiýa Sport Köşgi", rink3_spec1: "Sygymy 1 000", rink3_spec2: "2006-da açyldy", rink3_spec3: "Ilkinji ýapyk meýdança",
         events_kicker: "2026 möwsümi", events_h2: "2026 halkara ýaryşlary", events_p: "Şu möwsümde Türkmenistanyň milli ýygyndylary dünýä derejesinde.",
         event1_title: "2026 IIHF U18 Dünýä çempionaty — III Diwizion, B topary", event1_when: "2026-njy ýylyň 13–19-njy fewraly", event1_where: "🌍 Saraýewo, Bosniýa we Gersegowina · U18 erkekler milli ýygyndysy",
         event2_title: "2026 IIHF Dünýä çempionaty — III Diwizion, A topary", event2_when: "2026-njy ýylyň 13–19-njy apreli", event2_where: "🌍 Keýptaun, Günorta Afrika · Erkekler milli ýygyndysy",
         event3_title: "2027 IIHF Dünýä çempionaty — III Diwizion B", event3_when: "2027 · anyklanýar", event3_where: "🏒 Erkekler milli ýygyndysy · ýeri we senesi soňra yglan ediler",
         status_upcoming: "Öňde",
-        join_h2: "Türkmen hokkeýine goşulyň", join_p: "Oýnamak, tälim bermek, eminlik etmek ýa-da meýletinçi bolmak isleseňiz — buzuň üstünde size hem ýer bar. Federasiýa goşulyň we bu hereketiň bir bölegi boluň.", join_btn: "Başlamak üçin habarlaşyň",
-        contact_kicker: "Habarlaşyň", contact_h2: "Federasiýa bilen habarlaşyň", contact_p: "Toparlar, ýaryşlar ýa-da nädip goşulmalydygy barada soragyňyz barmy? Bize ýazyň, toparymyz size jogap berer.",
-        contact_hq_label: "Baş edara", contact_hq_value: "Bitarap Türkmenistan şaýoly, 588/1, Aşgabat", contact_email_label: "E-poçta", contact_phone_label: "Telefon",
+        join_h2: "Türkmen hokkeýine goşulyň", join_p: "Oýnamak, tälim bermek, eminlik etmek ýa-da meýletinçi bolmak isleseňiz — buzuň üstünde size hem ýer bar. Federasiýa goşulyň we bu hereketiň bir bölegi boluň.", join_btn: "Habarlaşyň",
+        contact_kicker: "Habarlaşyň", contact_h2: "Habarlaşyň", contact_p: "Toparlar, ýaryşlar ýa-da nädip goşulmalydygy barada soragyňyz barmy? Bize ýazyň, toparymyz size jogap berer.",
+        contact_hq_label: "Ýerleşýän ýeri", contact_hq_value: "Bitarap Türkmenistan şaýoly, 588/1, Aşgabat", contact_email_label: "E-poçta", contact_phone_label: "Telefon",
         form_name: "Adyňyz", form_email: "E-poçta salgyňyz", form_subject: "Mowzuk", form_message: "Habaryňyz", form_send: "Ibermek",
         form_sending: "Iberilýär…", form_success: "Sag boluň! Habaryňyz iberildi. Tizden siziň bilen habarlaşarys.", form_error: "Bir ýalňyşlyk ýüze çykdy. Göni info@tkmihf.com salgysyna ýazyň.", form_network: "Tor ýalňyşlygy. Göni info@tkmihf.com salgysyna ýazyň.",
-        brand_line1: "Türkmenistanyň", brand_line2: "Buzhokkeý Federasiýasy",
+        brand_line1: "Türkmenistanyň", brand_line2: "Hokkeý Federasiýasy",
         foot_brand_desc: "Türkmenistanda buzhokkeýiň milli dolandyryş edarasy. Oýny köpçülikleýin derejeden milli derejä çenli ösdürýäris.",
         foot_federation: "Federasiýa", foot_link_about: "Barada", foot_link_teams: "Milli ýygyndylar", foot_link_clubs: "Klublar", foot_link_rinks: "Buz meýdançalary", foot_link_events: "2026 ýaryşlary",
         foot_getInvolved: "Goşulyň", foot_play: "Oýnamak", foot_coach: "Tälim bermek", foot_officiate: "Eminlik etmek", foot_volunteer: "Meýletinçilik",
         foot_contact: "Habarlaşmak", foot_addr: "Aşgabat, Türkmenistan",
-        foot_copyright: "© <span id=\"year\"></span> Türkmenistanyň Buzhokkeý Federasiýasy (TKMIHF). Ähli hukuklar goralandyr.",
+        foot_copyright: "© <span id=\"year\"></span> Türkmenistanyň Hokkeý Federasiýasy (TKMIHF). Ähli hukuklar goralandyr.",
         foot_made: "Aşgabatda 🏒 bilen ýasaldy"
       }
     };
