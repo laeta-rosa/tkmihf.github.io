@@ -302,6 +302,8 @@
       padding: 28px;
       backdrop-filter: blur(6px);
     }
+    a.hero-card { display: block; transition: transform .2s, border-color .2s, background .2s; }
+    a.hero-card:hover { transform: translateY(-4px); border-color: rgba(212,154,82,.5); background: rgba(255,255,255,.08); }
     .hero-card h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; opacity: .85; margin-bottom: 18px; }
     .hero-card .meta { margin-top: 18px; font-size: 14px; opacity: .9; line-height: 1.7; }
 
@@ -450,7 +452,13 @@
     .event .when { font-weight: 800; font-size: 13px; line-height: 1.7; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); }
     .event.upcoming .when { color: var(--accent-light); }
     .event h4 { font-size: 20px; line-height: 1.3; }
+    .event h4 a { transition: color .2s; }
+    .event h4 a:hover { color: var(--accent-light); text-decoration: underline; text-underline-offset: 4px; }
+    .event.past h4, .event.past .where { opacity: .6; }
     .event .where { color: var(--muted); font-size: 14px; }
+    /* every event has the same two lines: where (pin), then who (stick) */
+    .event .where + .where { margin-top: 3px; }
+    .event:not(.upcoming) .status { display: none; }
     .event .status { display:inline-block; margin-top: 12px; font-size: 12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); }
     .event.upcoming .status { background:rgba(212,154,82,.14); border-color: rgba(212,154,82,.3); color: var(--accent-light); }
     .results { list-style:none; margin-top: 16px; display:grid; gap: 8px; }
@@ -480,6 +488,8 @@
     .info-row .ic { width:44px; height:44px; flex:none; background: rgba(212,154,82,.14); color: var(--accent-light); display:grid; place-items:center; border-radius: 12px; font-size:20px; }
     .info-row b { display:block; }
     .info-row span { color: var(--muted); font-size: 15px; }
+    .info-row a { transition: color .2s; }
+    .info-row a:hover { color: var(--accent-light); }
     form { display:grid; gap: 14px; }
     form input, form textarea {
       width:100%; padding: 14px 16px; border:1px solid var(--border); border-radius: 12px;
@@ -542,10 +552,8 @@
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
     <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z" fill="currentColor"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
-    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 9V7a1.5 1.5 0 0 1 1.5-1.5H17V2h-2.5A4.5 4.5 0 0 0 10 6.5V9H7v3.5h3V22h4v-9.5h2.6L17 9h-3z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v12.5a4.5 4.5 0 1 1-4.5-4.5"/><path d="M14 3c.4 2.8 2.2 4.600 5 5"/></symbol>
     <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></symbol>
-    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.2L11.5 20l3-4.5L19 18.5 21 4zM9 13.2L21 4"/></symbol>
   </svg>
 
   <!-- ===== Header ===== -->
@@ -560,7 +568,7 @@
         <li><a href="#teams" data-i18n="nav_teams">Teams</a></li>
         <li><a href="#clubs" data-i18n="nav_clubs">Clubs</a></li>
         <li><a href="#rinks" data-i18n="nav_rinks">Rinks</a></li>
-        <li><a href="#events" data-i18n="nav_events">2026</a></li>
+        <li><a href="#events" data-i18n="nav_events">2027</a></li>
       </ul>
       <div class="lang-switch" id="langSwitch">
         <button class="flag-btn lang-current" id="langCurrent" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change language">
@@ -591,7 +599,7 @@
         <li><a href="#teams" data-i18n="nav_teams">Teams</a></li>
         <li><a href="#clubs" data-i18n="nav_clubs">Clubs</a></li>
         <li><a href="#rinks" data-i18n="nav_rinks">Rinks</a></li>
-        <li><a href="#events" data-i18n="nav_events">2026</a></li>
+        <li><a href="#events" data-i18n="nav_events">2027</a></li>
       </ul>
       <a class="mobile-cta" href="#contact">
         <span data-i18n="nav_contact">Contact</span>
@@ -613,17 +621,17 @@
           <a class="btn outline-white" href="#teams" data-i18n="hero_teamsBtn">Our Teams</a>
         </div>
       </div>
-      <div class="hero-card">
-        <h2 data-i18n="hero_card_title">2026 IIHF World Championship</h2>
+      <a class="hero-card" href="https://www.iihf.com/tournaments/2027/2027-iihf-wm20-iv" target="_blank" rel="noopener noreferrer">
+        <h2 data-i18n="hero_card_title">2027 IIHF U20 World Championship</h2>
         <div class="meta" style="margin-top:0;" data-i18n="hero_card_meta1">
-          <b style="font-size:16px;">Division III · Group A</b><br/>
-          <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg> Cape Town, South Africa<br/>
-          <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg> 13–19 April 2026
+          <b style="font-size:16px;">Division IV</b><br/>
+          <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg> Tbilisi, Georgia<br/>
+          <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg> 10–16 January 2027
         </div>
         <div class="meta" style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.2);" data-i18n="hero_card_note">
-          The Men's National Team competed against Türkiye, Mexico, Bosnia &amp; Herzegovina, South Africa and Thailand.
+          The Men's U20 National Team faces Georgia, India and Iran.
         </div>
-      </div>
+      </a>
     </div>
   </div>
 
@@ -803,36 +811,42 @@
     </div>
   </section>
 
-  <!-- ===== 2026 Events ===== -->
+  <!-- ===== 2027 Events ===== -->
   <section id="events">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker" data-i18n="events_kicker">Season 2026</span>
-        <h2 data-i18n="events_h2">2026 international events</h2>
-        <p data-i18n="events_p">The Turkmenistan national teams on the world stage this season.</p>
+        <span class="kicker" data-i18n="events_kicker">Season 2027</span>
+        <h2 data-i18n="events_h2">2027 tournaments</h2>
+        <p data-i18n="events_p">The national championship and the world stage.</p>
       </div>
+      <!-- Each event: date, title, where line, who line. data-start / data-end (YYYY-MM-DD) drive the highlight and the Upcoming / Under way pill — see "Events timeline status" in the script -->
       <div class="events">
-        <div class="event">
+        <div class="event" data-start="2026-12-21" data-end="2027-02-17">
           <div class="ehead">
-            <span class="when" data-i18n="event1_when">13–19 February 2026</span>
-            <h4 data-i18n="event1_title">2026 IIHF World U18 Championship — Division III, Group B</h4>
+            <span class="when" data-i18n="event1_when">21 December 2026 – 17 February 2027</span>
+            <h4 data-i18n="event1_title">Turkmenistan Ice Hockey Championship</h4>
           </div>
-          <div class="where" data-i18n="event1_where"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg> Sarajevo, Bosnia &amp; Herzegovina · Men's U18 National Team</div>
+          <div class="where" data-i18n="event1_where"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Ashgabat, Turkmenistan · Winter Sports Complex &amp; Galkan Winter Sports Centre</div>
+          <div class="where" data-i18n="event1_who"><svg class="ico" aria-hidden="true"><use href="#i-stick"/></svg> National league clubs · played under IIHF rules</div>
+          <span class="status"></span>
+        </div>
+        <div class="event" data-start="2027-01-10" data-end="2027-01-16">
+          <div class="ehead">
+            <span class="when" data-i18n="event2_when">10–16 January 2027</span>
+            <h4><a href="https://www.iihf.com/tournaments/2027/2027-iihf-wm20-iv" target="_blank" rel="noopener noreferrer" data-i18n="event2_title">2027 IIHF U20 World Championship — Division IV</a></h4>
+          </div>
+          <div class="where" data-i18n="event2_where"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Tbilisi, Georgia</div>
+          <div class="where" data-i18n="event2_who"><svg class="ico" aria-hidden="true"><use href="#i-stick"/></svg> Men's U20 National Team</div>
+          <span class="status"></span>
         </div>
         <div class="event">
-          <div class="ehead">
-            <span class="when" data-i18n="event2_when">13–19 April 2026</span>
-            <h4 data-i18n="event2_title">2026 IIHF World Championship — Division III, Group A</h4>
-          </div>
-          <div class="where" data-i18n="event2_where"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg> Cape Town, South Africa · Men's National Team</div>
-        </div>
-        <div class="event upcoming">
           <div class="ehead">
             <span class="when" data-i18n="event3_when">2027 · TBC</span>
             <h4 data-i18n="event3_title">2027 IIHF World Championship — Division III B</h4>
           </div>
-          <div class="where" data-i18n="event3_where"><svg class="ico" aria-hidden="true"><use href="#i-stick"/></svg> Men's National Team · venue &amp; dates to be announced</div>
-          <span class="status" data-i18n="status_upcoming">Upcoming</span>
+          <div class="where" data-i18n="event3_where"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Venue to be announced</div>
+          <div class="where" data-i18n="event3_who"><svg class="ico" aria-hidden="true"><use href="#i-stick"/></svg> Men's National Team</div>
+          <span class="status"></span>
         </div>
       </div>
     </div>
@@ -856,9 +870,9 @@
         <span class="kicker" data-i18n="contact_kicker">Get in Touch</span>
         <h2 data-i18n="contact_h2">Contact the federation</h2>
         <p style="color:var(--muted); margin:10px 0 28px;" data-i18n="contact_p">Have a question about teams, competitions or how to get involved? Reach out and our team will get back to you.</p>
-        <div class="info-row"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></div><div><b data-i18n="contact_hq_label">Headquarters</b><span data-i18n="contact_hq_value">588/1, Bitarap Turkmenistan avenue, Ashgabat</span></div></div>
+        <div class="info-row"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></div><div><b data-i18n="contact_hq_label">Headquarters</b><span><a href="https://www.google.com/maps/search/?api=1&amp;query=588%2F1+Bitarap+Turkmenistan+avenue%2C+Ashgabat" target="_blank" rel="noopener noreferrer" data-i18n="contact_hq_value">588/1, Bitarap Turkmenistan avenue, Ashgabat</a></span></div></div>
         <div class="info-row"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></div><div><b data-i18n="contact_email_label">Email</b><span><a href="mailto:info@tkmihf.com">info@tkmihf.com</a></span></div></div>
-        <div class="info-row"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></div><div><b data-i18n="contact_phone_label">Phone</b><span>+993 (12) 75-27-15</span></div></div>
+        <div class="info-row"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></div><div><b data-i18n="contact_phone_label">Phone</b><span><a href="tel:+99312752715">+993 (12) 75-27-15</a></span></div></div>
       </div>
       <div>
         <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
@@ -916,10 +930,8 @@
           </a>
           <p data-i18n="foot_brand_desc">The national governing body for ice hockey in Turkmenistan. Developing the game from grassroots to the national stage.</p>
           <div class="socials">
-            <a href="#" aria-label="Facebook"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg></a>
-            <a href="#" aria-label="Instagram"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-            <a href="#" aria-label="YouTube"><svg class="ico" aria-hidden="true"><use href="#i-youtube"/></svg></a>
-            <a href="#" aria-label="Telegram"><svg class="ico" aria-hidden="true"><use href="#i-telegram"/></svg></a>
+            <a href="https://www.tiktok.com/@tm.hockey" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="ico" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
+            <a href="https://youtu.be/iBLwPIDJUfA" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="ico" aria-hidden="true"><use href="#i-youtube"/></svg></a>
           </div>
         </div>
         <div>
@@ -928,7 +940,7 @@
           <a href="#teams" data-i18n="foot_link_teams">National Teams</a>
           <a href="#clubs" data-i18n="foot_link_clubs">Clubs</a>
           <a href="#rinks" data-i18n="foot_link_rinks">Ice Rinks</a>
-          <a href="#events" data-i18n="foot_link_events">2026 Events</a>
+          <a href="#events" data-i18n="foot_link_events">2027 Events</a>
         </div>
         <div>
           <h5 data-i18n="foot_getInvolved">Get Involved</h5>
@@ -941,7 +953,7 @@
           <h5 data-i18n="foot_contact">Contact</h5>
           <a href="#contact" data-i18n="foot_addr">Ashgabat, Turkmenistan</a>
           <a href="mailto:info@tkmihf.com">info@tkmihf.com</a>
-          <a href="#contact">+993 (12) 75-27-15</a>
+          <a href="tel:+99312752715">+993 (12) 75-27-15</a>
         </div>
       </div>
       <div class="foot-bottom">
@@ -956,13 +968,13 @@
     var I18N = {
       en: {
         title: "Turkmenistan Ice Hockey Federation",
-        nav_about: "About", nav_teams: "Teams", nav_clubs: "Clubs", nav_rinks: "Rinks", nav_events: "2026", nav_contact: "Contact",
+        nav_about: "About", nav_teams: "Teams", nav_clubs: "Clubs", nav_rinks: "Rinks", nav_events: "2027", nav_contact: "Contact",
         hero_h1: "Born in the Desert. Built on the Ice.",
         hero_lead: "From the rinks of Ashgabat to the national stage.",
         hero_joinBtn: "Join the Federation", hero_teamsBtn: "Our Teams",
-        hero_card_title: "2026 IIHF World Championship",
-        hero_card_meta1: "<b style=\"font-size:16px;\">Division III · Group A</b><br/><svg class='ico' aria-hidden='true'><use href='#i-globe'/></svg> Cape Town, South Africa<br/><svg class='ico' aria-hidden='true'><use href='#i-calendar'/></svg> 13–19 April 2026",
-        hero_card_note: "The Men's National Team competed against Türkiye, Mexico, Bosnia &amp; Herzegovina, South Africa and Thailand.",
+        hero_card_title: "2027 IIHF U20 World Championship",
+        hero_card_meta1: "<b style=\"font-size:16px;\">Division IV</b><br/><svg class='ico' aria-hidden='true'><use href='#i-globe'/></svg> Tbilisi, Georgia<br/><svg class='ico' aria-hidden='true'><use href='#i-calendar'/></svg> 10–16 January 2027",
+        hero_card_note: "The Men's U20 National Team faces Georgia, India and Iran.",
         stats_clubs: "Championship Clubs", stats_teams: "National Teams", stats_arenas: "Ice Arenas", stats_member: "IIHF Member",
         about_kicker: "About the Federation", about_h2: "The home of Turkmen ice hockey",
         about_p1: "The Turkmenistan Ice Hockey Federation (TKMIHF) is the national governing body responsible for organising, developing, and promoting ice hockey across the country. From first skating lessons to the international stage — we own every step of that journey.",
@@ -985,11 +997,11 @@
         rink1_name: "Winter Sports Complex Ashgabat", rink1_spec1: "Capacity 10,300", rink1_spec2: "Opened 2011", rink1_spec3: "Main national venue",
         rink2_name: "Galkan Winter Sports Centre", rink2_spec1: "Capacity 630", rink2_spec2: "Opened 2014", rink2_spec3: "Training &amp; league",
         rink3_name: "Ashgabat Ice Palace", rink3_spec1: "Capacity 1,000", rink3_spec2: "Opened 2006", rink3_spec3: "First indoor rink",
-        events_kicker: "Season 2026", events_h2: "2026 international events", events_p: "The Turkmenistan national teams on the world stage this season.",
-        event1_title: "2026 IIHF World U18 Championship — Division III, Group B", event1_when: "13–19 February 2026", event1_where: "<svg class='ico' aria-hidden='true'><use href='#i-globe'/></svg> Sarajevo, Bosnia &amp; Herzegovina · Men's U18 National Team",
-        event2_title: "2026 IIHF World Championship — Division III, Group A", event2_when: "13–19 April 2026", event2_where: "<svg class='ico' aria-hidden='true'><use href='#i-globe'/></svg> Cape Town, South Africa · Men's National Team",
-        event3_title: "2027 IIHF World Championship — Division III B", event3_when: "2027 · TBC", event3_where: "<svg class='ico' aria-hidden='true'><use href='#i-stick'/></svg> Men's National Team · venue &amp; dates to be announced",
-        status_upcoming: "Upcoming",
+        events_kicker: "Season 2027", events_h2: "2027 tournaments", events_p: "The national championship at home and the national teams on the world stage.",
+        event1_title: "Turkmenistan Ice Hockey Championship", event1_when: "21 December 2026 – 17 February 2027", event1_where: "<svg class='ico' aria-hidden='true'><use href='#i-pin'/></svg> Ashgabat, Turkmenistan · Winter Sports Complex &amp; Galkan Winter Sports Centre", event1_who: "<svg class='ico' aria-hidden='true'><use href='#i-stick'/></svg> National league clubs · played under IIHF rules",
+        event2_title: "2027 IIHF U20 World Championship — Division IV", event2_when: "10–16 January 2027", event2_where: "<svg class='ico' aria-hidden='true'><use href='#i-pin'/></svg> Tbilisi, Georgia", event2_who: "<svg class='ico' aria-hidden='true'><use href='#i-stick'/></svg> Men's U20 National Team",
+        event3_title: "2027 IIHF World Championship — Division III B", event3_when: "2027 · TBC", event3_where: "<svg class='ico' aria-hidden='true'><use href='#i-pin'/></svg> Venue to be announced", event3_who: "<svg class='ico' aria-hidden='true'><use href='#i-stick'/></svg> Men's National Team",
+        status_upcoming: "Upcoming", status_ongoing: "Under way",
         join_h2: "Get involved with Turkmen hockey", join_p: "Whether you want to play, coach, officiate or volunteer — there's a place for you on the ice. Join the federation and be part of the movement.", join_btn: "Contact Us to Start",
         contact_kicker: "Get in Touch", contact_h2: "Contact the federation", contact_p: "Have a question about teams, competitions or how to get involved? Reach out and our team will get back to you.",
         contact_hq_label: "Headquarters", contact_hq_value: "588/1, Bitarap Turkmenistan avenue, Ashgabat", contact_email_label: "Email", contact_phone_label: "Phone",
@@ -997,7 +1009,7 @@
         form_sending: "Sending…", form_success: "Thanks! Your message has been sent. We'll be in touch soon.", form_error: "Something went wrong. Please email info@tkmihf.com directly.", form_network: "Network error. Please email info@tkmihf.com directly.",
         brand_line1: "Turkmenistan", brand_line2: "Ice Hockey Federation",
         foot_brand_desc: "The national governing body for ice hockey in Turkmenistan. Developing the game from grassroots to the national stage.",
-        foot_federation: "Federation", foot_link_about: "About", foot_link_teams: "National Teams", foot_link_clubs: "Clubs", foot_link_rinks: "Ice Rinks", foot_link_events: "2026 Events",
+        foot_federation: "Federation", foot_link_about: "About", foot_link_teams: "National Teams", foot_link_clubs: "Clubs", foot_link_rinks: "Ice Rinks", foot_link_events: "2027 Events",
         foot_getInvolved: "Get Involved", foot_play: "Play", foot_coach: "Coach", foot_officiate: "Officiate", foot_volunteer: "Volunteer",
         foot_contact: "Contact", foot_addr: "Ashgabat, Turkmenistan",
         foot_copyright: "© <span id=\"year\"></span> Turkmenistan Ice Hockey Federation (TKMIHF). All rights reserved.",
@@ -1005,13 +1017,13 @@
       },
       ru: {
         title: "Федерация хоккея Туркменистана",
-        nav_about: "О нас", nav_teams: "Команды", nav_clubs: "Клубы", nav_rinks: "Арены", nav_events: "2026", nav_contact: "Связаться",
+        nav_about: "О нас", nav_teams: "Команды", nav_clubs: "Клубы", nav_rinks: "Арены", nav_events: "2027", nav_contact: "Связаться",
         hero_h1: "Рожденные в пустыне. Закаленные на льду.",
         hero_lead: "От катков Ашхабада до международной арены.",
         hero_joinBtn: "Вступить в Федерацию", hero_teamsBtn: "Наши команды",
-        hero_card_title: "Чемпионат мира IIHF 2026",
-        hero_card_meta1: "<b style=\"font-size:16px;\">Дивизион III · Группа A</b><br/><svg class='ico' aria-hidden='true'><use href='#i-globe'/></svg> Кейптаун, ЮАР<br/><svg class='ico' aria-hidden='true'><use href='#i-calendar'/></svg> 13–19 апреля 2026",
-        hero_card_note: "Мужская сборная сыграла против Турции, Мексики, Боснии и Герцеговины, ЮАР и Таиланда.",
+        hero_card_title: "Чемпионат мира IIHF U20 2027",
+        hero_card_meta1: "<b style=\"font-size:16px;\">Дивизион IV</b><br/><svg class='ico' aria-hidden='true'><use href='#i-globe'/></svg> Тбилиси, Грузия<br/><svg class='ico' aria-hidden='true'><use href='#i-calendar'/></svg> 10–16 января 2027",
+        hero_card_note: "Молодёжная сборная U20 сыграет с Грузией, Индией и Ираном.",
         stats_clubs: "Клубов чемпионата", stats_teams: "Национальные сборные", stats_arenas: "Ледовые арены", stats_member: "Член IIHF",
         about_kicker: "О Федерации", about_h2: "Дом туркменского хоккея",
         about_p1: "Федерация хоккея Туркменистана (TKMIHF) — национальный руководящий орган, отвечающий за организацию, развитие и популяризацию хоккея по всей стране. От первых уроков катания до международной арены — мы сопровождаем каждый шаг на этом пути.",
@@ -1020,7 +1032,7 @@
         value_unite_h: "Объединяем", value_unite_p: "Объединяем людей вокруг любимого спорта.",
         value_compete_h: "Соревнуемся", value_compete_p: "С гордостью представляем Туркменистан на международной арене.",
         teams_kicker: "Национальные сборные", teams_h2: "Представляют Туркменистан на льду",
-        teams_p: "Наши национальные команды выступают в категориях мужской сборной, юниоров U20 и развития U18.",
+        teams_p: "Наши национальные команды выступают в категориях мужской сборной, юниоров U20 и U18.",
         team_men_tag: "Взрослые · Мужчины", team_men_title: "Мужская сборная", team_men_desc: "Главная команда, выступающая на чемпионатах мира IIHF и Азиатских зимних играх.",
         team_u20_tag: "U20 · Юниоры", team_u20_title: "Молодёжная сборная U20", team_u20_desc: "Юниорская команда, связующее звено между молодёжным хоккеем и национальной сборной.",
         team_u18_tag: "U18 · Развитие", team_u18_title: "Юношеская сборная U18", team_u18_desc: "Будущее туркменского хоккея, результат развития молодёжной системы федерации.",
@@ -1032,21 +1044,21 @@
         rinks_p: "Специализированные ледовые объекты Туркменистана в Ашхабаде принимают национальные сборные и внутренний чемпионат.",
         rink_city: "<svg class='ico' aria-hidden='true'><use href='#i-pin'/></svg> Ашхабад",
         rink1_name: "Зимний спортивный комплекс Ашхабад", rink1_spec1: "Вместимость 10 300", rink1_spec2: "Открыт в 2011", rink1_spec3: "Главная национальная арена",
-        rink2_name: "Зимний спортивный центр «Галкан»", rink2_spec1: "Вместимость 630", rink2_spec2: "Открыт в 2014", rink2_spec3: "Тренировки и лига",
+        rink2_name: "Центр зимних видов спорта «Галкан»", rink2_spec1: "Вместимость 630", rink2_spec2: "Открыт в 2014", rink2_spec3: "Тренировки и лига",
         rink3_name: "Ледовый дворец Ашхабада", rink3_spec1: "Вместимость 1 000", rink3_spec2: "Открыт в 2006", rink3_spec3: "Первый крытый каток",
-        events_kicker: "Сезон 2026", events_h2: "Международные турниры 2026", events_p: "Национальные сборные Туркменистана на мировой арене в этом сезоне.",
-        event1_title: "Чемпионат мира IIHF U18 2026 — Дивизион III, Группа B", event1_when: "13–19 февраля 2026", event1_where: "<svg class='ico' aria-hidden='true'><use href='#i-globe'/></svg> Сараево, Босния и Герцеговина · Юношеская сборная U18",
-        event2_title: "Чемпионат мира IIHF 2026 — Дивизион III, Группа A", event2_when: "13–19 апреля 2026", event2_where: "<svg class='ico' aria-hidden='true'><use href='#i-globe'/></svg> Кейптаун, ЮАР · Мужская сборная",
-        event3_title: "Чемпионат мира IIHF 2027 — Дивизион III B", event3_when: "2027 · уточняется", event3_where: "<svg class='ico' aria-hidden='true'><use href='#i-stick'/></svg> Мужская сборная · место и даты будут объявлены",
-        status_upcoming: "Скоро",
+        events_kicker: "Сезон 2027", events_h2: "Турниры 2027", events_p: "Чемпионат страны и мировая арена.",
+        event1_title: "Чемпионат Туркменистана", event1_when: "21 декабря 2026 – 17 февраля 2027", event1_where: "<svg class='ico' aria-hidden='true'><use href='#i-pin'/></svg> Ашхабад, Туркменистан · Зимний спортивный комплекс Ашхабад и Центр зимних видов спорта «Галкан»", event1_who: "<svg class='ico' aria-hidden='true'><use href='#i-stick'/></svg> Клубы Национальной лиги · по Регламенту IIHF",
+        event2_title: "Чемпионат мира IIHF U20 2027 — Дивизион IV", event2_when: "10–16 января 2027", event2_where: "<svg class='ico' aria-hidden='true'><use href='#i-pin'/></svg> Тбилиси, Грузия", event2_who: "<svg class='ico' aria-hidden='true'><use href='#i-stick'/></svg> Молодёжная сборная U20",
+        event3_title: "Чемпионат мира IIHF 2027 — Дивизион III B", event3_when: "2027 · уточняется", event3_where: "<svg class='ico' aria-hidden='true'><use href='#i-pin'/></svg> Место будет объявлено", event3_who: "<svg class='ico' aria-hidden='true'><use href='#i-stick'/></svg> Мужская сборная",
+        status_upcoming: "Скоро", status_ongoing: "Идёт сейчас",
         join_h2: "Присоединяйтесь к туркменскому хоккею", join_p: "Хотите играть, тренировать, судить или помогать как волонтёр — на льду найдётся место для вас. Вступайте в федерацию и станьте частью истории.", join_btn: "Связаться с нами",
         contact_kicker: "Свяжитесь с нами", contact_h2: "Связаться с федерацией", contact_p: "Есть вопрос о командах, соревнованиях или о том, как присоединиться? Напишите нам, и мы ответим.",
         contact_hq_label: "Главный офис", contact_hq_value: "пр. Битарап Туркменистан, 588/1, Ашхабад", contact_email_label: "Эл. почта", contact_phone_label: "Телефон",
         form_name: "Ваше имя", form_email: "Электронная почта", form_subject: "Тема", form_message: "Ваше сообщение", form_send: "Отправить",
         form_sending: "Отправка…", form_success: "Спасибо! Ваше сообщение отправлено. Мы скоро свяжемся с вами.", form_error: "Что-то пошло не так. Напишите напрямую на info@tkmihf.com.", form_network: "Ошибка сети. Напишите напрямую на info@tkmihf.com.",
         brand_line1: "Федерация хоккея", brand_line2: "Туркменистана",
-        foot_brand_desc: "Национальный руководящий орган хоккея в Туркменистане. Развиваем игру от массового спорта до национальной арены.",
-        foot_federation: "Федерация", foot_link_about: "О нас", foot_link_teams: "Национальные сборные", foot_link_clubs: "Клубы", foot_link_rinks: "Арены", foot_link_events: "Турниры 2026",
+        foot_brand_desc: "Национальный руководящий орган хоккея в Туркменистане.",
+        foot_federation: "Федерация", foot_link_about: "О нас", foot_link_teams: "Национальные сборные", foot_link_clubs: "Клубы", foot_link_rinks: "Арены", foot_link_events: "Турниры 2027",
         foot_getInvolved: "Присоединиться", foot_play: "Играть", foot_coach: "Тренировать", foot_officiate: "Судить", foot_volunteer: "Волонтёрство",
         foot_contact: "Контакты", foot_addr: "Ашхабад, Туркменистан",
         foot_copyright: "© <span id=\"year\"></span> Федерация хоккея Туркменистана (TKMIHF). Все права защищены.",
@@ -1054,13 +1066,13 @@
       },
       tk: {
         title: "Türkmenistanyň Hokkeý Federasiýasy",
-        nav_about: "Barada", nav_teams: "Toparlar", nav_clubs: "Klublar", nav_rinks: "Meýdançalar", nav_events: "2026", nav_contact: "Habarlaşmak",
+        nav_about: "Barada", nav_teams: "Toparlar", nav_clubs: "Klublar", nav_rinks: "Meýdançalar", nav_events: "2027", nav_contact: "Habarlaşmak",
         hero_h1: "Gumuň içinde dogulan.<br> Buz üstünde taplanan.",
         hero_lead: "Aşgabadyň buz meýdançalaryndan dünýä derejä çenli.",
         hero_joinBtn: "Federasiýa goşulyň", hero_teamsBtn: "Toparlarymyz",
-        hero_card_title: "2026 IIHF Dünýä çempionaty",
-        hero_card_meta1: "<b style=\"font-size:16px;\">III Diwizion · A topary</b><br/><svg class='ico' aria-hidden='true'><use href='#i-globe'/></svg> Keýptaun, Günorta Afrika<br/><svg class='ico' aria-hidden='true'><use href='#i-calendar'/></svg> 2026-njy ýylyň 13–19-njy apreli",
-        hero_card_note: "Erkekler milli ýygyndysy Türkiýe, Meksika, Bosniýa we Gersegowina, Günorta Afrika we Taýland bilen bäsleşdi.",
+        hero_card_title: "2027 IIHF U20 Dünýä çempionaty",
+        hero_card_meta1: "<b style=\"font-size:16px;\">IV Diwizion</b><br/><svg class='ico' aria-hidden='true'><use href='#i-globe'/></svg> Tbilisi, Gruziýa<br/><svg class='ico' aria-hidden='true'><use href='#i-calendar'/></svg> 2027-nji ýylyň 10–16-njy ýanwary",
+        hero_card_note: "U20 erkekler milli ýygyndysy Gruziýa, Hindistan we Eýran bilen bäsleşer.",
         stats_clubs: "Hokkeý toparlary", stats_teams: "Milli ýygyndylar", stats_arenas: "Buz arenalary", stats_member: "IIHF agzasy",
         about_kicker: "Federasiýa barada", about_h2: "Türkmen buzhokkeýiniň öýi",
         about_p1: "Türkmenistanyň Hokkeý Federasiýasy (TKMIHF) — ýurtda şaýbaly hokkeýi sport gornusini guramak, ösdürmek we wagyz etmek üçin jogapkär bolan milli dolandyryş jemgiyet edarasydyr. Ilkinji buzda typmak sapaklaryndan başlap, halkara derejesine çenli — biz bu ýoluň her bir ädimine eýeçilik edýäris.",
@@ -1083,19 +1095,19 @@
         rink1_name: "Gyşky oýunlar sport toplumy", rink1_spec1: "Sygymy 10 300", rink1_spec2: "2011-de açyldy", rink1_spec3: "Esasy milli desga",
         rink2_name: "Türkmenistanyň Içeri Işler Ministirligiň «Galkan» gyş sport merkezi", rink2_spec1: "Sygymy 630", rink2_spec2: "2014-de açyldy", rink2_spec3: "Türgenleşik we liga",
         rink3_name: "Milli Olimpiýa Sport Köşgi", rink3_spec1: "Sygymy 1 000", rink3_spec2: "2006-da açyldy", rink3_spec3: "Ilkinji ýapyk meýdança",
-        events_kicker: "2026 möwsümi", events_h2: "2026 halkara ýaryşlary", events_p: "Şu möwsümde Türkmenistanyň milli ýygyndylary dünýä derejesinde.",
-        event1_title: "2026 IIHF U18 Dünýä çempionaty — III Diwizion, B topary", event1_when: "2026-njy ýylyň 13–19-njy fewraly", event1_where: "<svg class='ico' aria-hidden='true'><use href='#i-globe'/></svg> Saraýewo, Bosniýa we Gersegowina · U18 erkekler milli ýygyndysy",
-        event2_title: "2026 IIHF Dünýä çempionaty — III Diwizion, A topary", event2_when: "2026-njy ýylyň 13–19-njy apreli", event2_where: "<svg class='ico' aria-hidden='true'><use href='#i-globe'/></svg> Keýptaun, Günorta Afrika · Erkekler milli ýygyndysy",
-        event3_title: "2027 IIHF Dünýä çempionaty — III Diwizion B", event3_when: "2027 · anyklanýar", event3_where: "<svg class='ico' aria-hidden='true'><use href='#i-stick'/></svg> Erkekler milli ýygyndysy · ýeri we senesi soňra yglan ediler",
-        status_upcoming: "Öňde",
+        events_kicker: "2027 möwsümi", events_h2: "2027 ýaryşlary", events_p: "Ýurduň çempionaty we milli ýygyndylaryň halkara ýaryşlary.",
+        event1_title: "Türkmenistanyň çempionaty", event1_when: "2026-njy ýylyň 21-nji dekabry – 2027-nji ýylyň 17-nji fewraly", event1_where: "<svg class='ico' aria-hidden='true'><use href='#i-pin'/></svg> Aşgabat, Türkmenistan · Gyşky oýunlar sport toplumy we «Galkan» gyş sport merkezi", event1_who: "<svg class='ico' aria-hidden='true'><use href='#i-stick'/></svg> Hokkeý toparlary · IIHF-iň düzgünnamasy boýunça",
+        event2_title: "2027 IIHF U20 Dünýä çempionaty — IV Diwizion", event2_when: "2027-nji ýylyň 10–16-njy ýanwary", event2_where: "<svg class='ico' aria-hidden='true'><use href='#i-pin'/></svg> Tbilisi, Gruziýa", event2_who: "<svg class='ico' aria-hidden='true'><use href='#i-stick'/></svg> U20 erkekler milli ýygyndysy",
+        event3_title: "2027 IIHF Dünýä çempionaty — III Diwizion B", event3_when: "2027 · anyklanýar", event3_where: "<svg class='ico' aria-hidden='true'><use href='#i-pin'/></svg> Ýeri soňra yglan ediler", event3_who: "<svg class='ico' aria-hidden='true'><use href='#i-stick'/></svg> Erkekler milli ýygyndysy",
+        status_upcoming: "Öňde", status_ongoing: "Dowam edýär",
         join_h2: "Türkmen hokkeýine goşulyň", join_p: "Oýnamak, tälim bermek, eminlik etmek ýa-da meýletinçi bolmak isleseňiz — buzuň üstünde size hem ýer bar. Federasiýa goşulyň we bu hereketiň bir bölegi boluň.", join_btn: "Habarlaşyň",
         contact_kicker: "Habarlaşyň", contact_h2: "Habarlaşyň", contact_p: "Toparlar, ýaryşlar ýa-da nädip goşulmalydygy barada soragyňyz barmy? Bize ýazyň, toparymyz size jogap berer.",
         contact_hq_label: "Ýerleşýän ýeri", contact_hq_value: "Bitarap Türkmenistan şaýoly, 588/1, Aşgabat", contact_email_label: "E-poçta", contact_phone_label: "Telefon",
         form_name: "Adyňyz", form_email: "E-poçta salgyňyz", form_subject: "Mowzuk", form_message: "Habaryňyz", form_send: "Ibermek",
         form_sending: "Iberilýär…", form_success: "Sag boluň! Habaryňyz iberildi. Tizden siziň bilen habarlaşarys.", form_error: "Bir ýalňyşlyk ýüze çykdy. Göni info@tkmihf.com salgysyna ýazyň.", form_network: "Tor ýalňyşlygy. Göni info@tkmihf.com salgysyna ýazyň.",
         brand_line1: "Türkmenistanyň", brand_line2: "Hokkeý Federasiýasy",
-        foot_brand_desc: "Türkmenistanda buzhokkeýiň milli dolandyryş edarasy. Oýny köpçülikleýin derejeden milli derejä çenli ösdürýäris.",
-        foot_federation: "Federasiýa", foot_link_about: "Barada", foot_link_teams: "Milli ýygyndylar", foot_link_clubs: "Klublar", foot_link_rinks: "Buz meýdançalary", foot_link_events: "2026 ýaryşlary",
+        foot_brand_desc: "Türkmenistanda buzhokkeýiň milli dolandyryş edarasy.",
+        foot_federation: "Federasiýa", foot_link_about: "Barada", foot_link_teams: "Milli ýygyndylar", foot_link_clubs: "Klublar", foot_link_rinks: "Buz meýdançalary", foot_link_events: "2027 ýaryşlary",
         foot_getInvolved: "Goşulyň", foot_play: "Oýnamak", foot_coach: "Tälim bermek", foot_officiate: "Eminlik etmek", foot_volunteer: "Meýletinçilik",
         foot_contact: "Habarlaşmak", foot_addr: "Aşgabat, Türkmenistan",
         foot_copyright: "© <span id=\"year\"></span> Türkmenistanyň Hokkeý Federasiýasy (TKMIHF). Ähli hukuklar goralandyr.",
@@ -1170,6 +1182,33 @@
       var navLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
       var initial = stored || (I18N[navLang] ? navLang : 'en');
       applyI18n(initial);
+    })();
+
+    // ---------- Events timeline status ----------
+    // Highlights whatever is under way today; if nothing is, the next event to start.
+    // Events without data-start (dates TBC) count as future; ended ones are dimmed.
+    (function () {
+      var events = Array.prototype.slice.call(document.querySelectorAll('.events .event'));
+      if (!events.length) return;
+      var d = new Date();
+      var today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      var ongoing = [], future = [];
+      events.forEach(function (ev) {
+        var start = ev.getAttribute('data-start'), end = ev.getAttribute('data-end') || start;
+        ev.classList.remove('upcoming', 'past');
+        if (end && end < today) ev.classList.add('past');
+        else if (start && start <= today) ongoing.push(ev);
+        else future.push(ev);
+      });
+      var live = ongoing.length > 0;
+      (live ? ongoing : future.slice(0, 1)).forEach(function (ev) {
+        ev.classList.add('upcoming');
+        var pill = ev.querySelector('.status');
+        if (!pill) return;
+        var key = live ? 'status_ongoing' : 'status_upcoming';
+        pill.setAttribute('data-i18n', key);
+        pill.textContent = t(key);
+      });
     })();
 
     // ---------- Mobile menu ----------
